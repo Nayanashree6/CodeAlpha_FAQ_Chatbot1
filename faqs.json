@@ -1,0 +1,43 @@
+
+[
+  {
+    "question": "What is your return policy?",
+    "answer": "You can return products within 7 days of delivery, provided they are in their original condition."
+  },
+  {
+    "question": "How can I track my order?",
+    "answer": "You can track your order by entering your order ID on the order tracking page."
+  },
+  {
+    "question": "How can I contact customer support?",
+    "answer": "You can contact our customer support team through our support email."
+  },
+  {
+    "question": "What payment methods do you accept?",
+    "answer": "We accept credit cards, debit cards, UPI and other online payment methods."
+  },
+  {
+    "question": "How can I reset my password?",
+    "answer": "Click on the Forgot Password option on the login page and follow the instructions."
+  },
+  {
+    "question": "How long does delivery take?",
+    "answer": "Delivery usually takes 3 to 7 business days depending on your location."
+  },
+  {
+    "question": "Can I cancel my order?",
+    "answer": "Yes, you can request order cancellation before the order is shipped."
+  },
+  {
+    "question": "Do you offer free shipping?",
+    "answer": "Free shipping is available on eligible orders."
+  },
+  {
+    "question": "How do I create an account?",
+    "answer": "Click the Sign Up button and enter your name, email address and password."
+  },
+  {
+    "question": "What are your working hours?",
+    "answer": "Our customer support team is available Monday to Saturday from 9 AM to 6 PM."
+  }
+]
