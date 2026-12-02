@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI FAQ Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="chat-container">
+        <header class="chat-header">
+            <div class="bot-icon">🤖</div>
+            <div>
+                <h1>AI FAQ Assistant</h1>
+                <p>Your smart customer support chatbot</p>
+            </div>
+            <span class="status">● Online</span>
+        </header>
+
+        <main class="chat-box" id="chatBox">
+            <div class="message bot-message">
+                Hello! 👋 Welcome to AI FAQ Assistant.
+                <br>How can I help you today?
+            </div>
+        </main>
+
+        <div class="suggestions">
+            <button onclick="sendSuggestion('How can I track my order?')">
+                Track order
+            </button>
+            <button onclick="sendSuggestion('What is your return policy?')">
+                Return policy
+            </button>
+            <button onclick="sendSuggestion('How can I reset my password?')">
+                Reset password
+            </button>
+        </div>
+
+        <form id="chatForm" class="chat-input">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Type your question here..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit">Send ➤</button>
+        </form>
+
+        <footer>
+            Powered by Python, NLP & AI
+        </footer>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById("chatBox");
+        const chatForm = document.getElementById("chatForm");
+        const userInput = document.getElementById("userInput");
+
+        function addMessage(message, type) {
+            const div = document.createElement("div");
+            div.className = "message " + type;
+            div.textContent = message;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        async function sendMessage(message) {
+            if (!message.trim()) return;
+
+            addMessage(message, "user-message");
+            userInput.value = "";
+
+            try {
+                const response = await fetch("/get_response", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+
+                const data = await response.json();
+                addMessage(data.answer, "bot-message");
+
+            } catch (error) {
+                addMessage(
+                    "Sorry, something went wrong. Please try again.",
+                    "bot-message"
+                );
+            }
+        }
+
+        chatForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            sendMessage(userInput.value);
+        });
+
+        function sendSuggestion(question) {
+            sendMessage(question);
+        }
+    </script>
+
+</body>
+</html>
